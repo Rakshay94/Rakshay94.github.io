@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rakshay Singh — Data Analyst & GenAI Specialist</title>
+<meta name="description" content="Portfolio of Rakshay Singh — Data Analyst & GenAI Specialist working across SQL, Python, Power BI, Tableau, ETL Pipelines, RAG, LangChain & Agentic AI." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #070D19;
+    --bg-card: rgba(15, 23, 42, 0.72);
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #E2E8F0;
+    --muted: #94A3B8;
+    --cyan: #38BDF8;
+    --indigo: #818CF8;
+    --emerald: #34D399;
+    --amber: #FBBF24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  /* Subtle cyber grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 46px 46px;
+    pointer-events: none;
+    z-index: -2;
+  }
+  .glow {
+    position: fixed;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .glow-1 { top: -140px; left: -120px; background: var(--cyan); }
+  .glow-2 { bottom: -160px; right: -100px; background: var(--indigo); }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(7, 13, 25, 0.8);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 64px;
+  }
+  .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.1rem; color: #fff; text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .brand span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 22px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* Hero */
+  .hero { padding: 84px 0 56px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    color: var(--emerald); font-size: 0.82rem; font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.08; color: #fff; letter-spacing: -0.02em;
+  }
+  .gradient {
+    background: linear-gradient(120deg, var(--cyan), var(--indigo));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .typewriter {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--cyan); font-size: 1.12rem; margin-top: 14px; min-height: 1.8em;
+  }
+  .hero p.lead {
+    max-width: 720px; color: var(--muted); font-size: 1.05rem; margin-top: 14px;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+    text-decoration: none; transition: transform 0.15s, border-color 0.2s, background 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: linear-gradient(120deg, #0EA5E9, #6366F1); color: #fff; border: none;
+  }
+  .btn-ghost {
+    background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* Metrics strip */
+  .metrics {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px; margin: 40px 0 18px;
+  }
+  .metric-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px; backdrop-filter: blur(8px);
+  }
+  .metric-val {
+    font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; color: #fff;
+  }
+  .metric-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+  section { padding: 54px 0; }
+  .sec-tag {
+    font-family: 'JetBrains Mono', monospace; color: var(--cyan);
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em;
+  }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif; font-size: 1.95rem;
+    color: #fff; margin: 6px 0 22px;
+  }
+
+  /* Filter tabs */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .filter-btn {
+    padding: 7px 15px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--muted); font-size: 0.85rem; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: rgba(56, 189, 248, 0.14); border-color: var(--cyan); color: var(--cyan);
+  }
+
+  /* Cards grid */
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 22px; display: flex; flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: rgba(56, 189, 248, 0.55); transform: translateY(-3px); }
+  .card-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+  .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.12rem; color: #fff; }
+  .badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+    background: rgba(129, 140, 248, 0.16); color: #C7D2FE;
+  }
+  .badge-flag { background: rgba(52, 211, 153, 0.15); color: var(--emerald); }
+  .card p { color: var(--muted); font-size: 0.9rem; margin: 10px 0 14px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tag {
+    font-size: 0.74rem; padding: 3px 8px; border-radius: 6px;
+    background: rgba(148, 163, 184, 0.1); color: #CBD5E1;
+  }
+  .card a.link {
+    font-size: 0.86rem; font-weight: 600; color: var(--cyan); text-decoration: none;
+  }
+  .card a.link:hover { text-decoration: underline; }
+
+  /* Timeline */
+  .timeline { display: grid; gap: 14px; }
+  .t-item {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-left: 3px solid var(--cyan); border-radius: 12px; padding: 18px 22px;
+  }
+  .t-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .t-head h3 { font-size: 1.05rem; color: #fff; }
+  .t-date { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--cyan); }
+  .t-sub { font-size: 0.88rem; color: var(--indigo); margin-bottom: 6px; font-weight: 500; }
+  .t-item ul { padding-left: 18px; color: var(--muted); font-size: 0.9rem; }
+  .t-item li { margin-bottom: 4px; }
+
+  /* Skills */
+  .skill-group {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px;
+  }
+  .skill-group h3 { font-size: 0.95rem; color: #fff; margin-bottom: 10px; }
+  .skill-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    padding: 5px 11px; border-radius: 8px; font-size: 0.8rem;
+    background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.22);
+    color: #E0F2FE;
+  }
+
+  /* Certs */
+  .cert-item {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .cert-item h3 { font-size: 0.96rem; color: #fff; }
+  .cert-item p { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 36px 0 48px;
+    text-align: center; color: var(--muted); font-size: 0.88rem;
+  }
+  footer a { color: var(--cyan); text-decoration: none; }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero { padding-top: 52px; }
+  }
+</style>
+</head>
+<body>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="#top">RAKSHAY<span>.AI</span></a>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certs">Certifications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="top" class="container hero">
+  <div class="pill"><span class="dot"></span> Open to Work &middot; 15 Days / Immediate &middot; Remote &amp; India</div>
+  <h1>Hi, I'm <span class="gradient">Rakshay Singh</span></h1>
+  <div class="typewriter" id="typewriter"></div>
+  <p class="lead">
+    Data Analyst &amp; GenAI Specialist turning raw operational logs, SAP inventory feeds, and multi-route logistics data into
+    audit-proof SQL warehouses, Power BI KPI dashboards, and reliable Agentic AI / RAG workflows.
+  </p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://github.com/Rakshay94" target="_blank" rel="noopener">Explore GitHub (30+ Repos)</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/rakshay-singh-a25aa5121" target="_blank" rel="noopener">LinkedIn Profile</a>
+    <a class="btn btn-ghost" href="mailto:rakshaysingh5@gmail.com">rakshaysingh5@gmail.com</a>
+  </div>
+
+  <div class="metrics">
+    <div class="metric-card">
+      <div class="metric-val">~19 Mos</div>
+      <div class="metric-lbl">Full-Time Ops &amp; Data Experience</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">12%</div>
+      <div class="metric-lbl">Logistics Cost Cut (15+ Routes)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">1.06M+</div>
+      <div class="metric-lbl">Rows Processed (IKEA RFM Project)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">60</div>
+      <div class="metric-lbl">Public GitHub Repositories</div>
+    </div>
+  </div>
+</header>
+
+<section id="projects" class="container">
+  <div class="sec-tag">// Portfolio Showcase</div>
+  <h2>Featured Projects</h2>
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All (8)</button>
+    <button class="filter-btn" data-filter="genai">GenAI &amp; RAG</button>
+    <button class="filter-btn" data-filter="sql">SQL &amp; BI</button>
+    <button class="filter-btn" data-filter="ops">Supply Chain &amp; Ops</button>
+  </div>
+
+  <div class="grid" id="project-grid">
+    <article class="card" data-cat="genai sql ops">
+      <div class="card-top">
+        <h3>logistics-last-mile-route-optimization</h3>
+        <span class="badge badge-flag">FLAGSHIP</span>
+      </div>
+      <p>Cleaned 5,280 &rarr; 5,000 shipment rows into a Kimball Star Schema (20 analytical SQL queries), 4-tab Excel KPI model, 16 DAX measures, Scikit-learn SLA delay model, and Streamlit + LangChain + Groq Llama 3 SQL Dispatch Copilot.</p>
+      <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Power BI DAX</span><span class="tag">Excel</span><span class="tag">LangChain</span><span class="tag">Groq</span></div>
+      <a class="link" href="https://github.com/Rakshay94/logistics-last-mile-route-optimization" target="_blank" rel="noopener">View Repository &rarr;</a>
+    </article>
+
+    <article class="card" data-cat="sql">
+      <div class="card-top">
+        <h3>IKEA &mdash; RFM &amp; Churn Analytics</h3>
+        <span class="badge">SQL + BI</span>
+      </div>
+      <p>Online Retail II (1,067,371 raw rows; 32,907 duplicates removed). Segmented 5,881 customers into 6 RFM tiers and quantified 50.86% 90-day churn (Champions ~22% &approx; ~68% revenue) with a 3-page dashboard.</p>
+      <div class="tags"><span class="tag">SQL Server</span><span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">RFM</span></div>
+      <a class="link" href="https://github.com/Rakshay94/IKEA" target="_blank" rel="noopener">View Repository &rarr;</a>
+    </article>
+
+    <article class="card" data-cat="sql ops">
+      <div class="card-top">
+        <h3>Zepto E-commerce SQL Analysis</h3>
+        <span class="badge">PostgreSQL</span>
+      </div>
+      <p>End-to-end PostgreSQL inventory analysis of zepto_v2.csv with UTF-8 ingestion, EDA, paise-to-INR cleaning, and 8 business insight queries covering discounts, stockouts, and category revenue.</p>
+      <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">pgAdmin</span><span class="tag">EDA</span></div>
+      <a class="link" href="https://github.com/Rakshay94/Zepto-E-commerce-SQL-Data-Analyst-Portfolio-Project" target="_blank" rel="noopener">View Repository &rarr;</a>
+    </article>
+
+    <article class="card" data-cat="sql">
+      <div class="card-top">
+        <h3>Customer Behavior Analytics</h3>
+        <span class="badge">SQL + BI</span>
+      </div>
+      <p>Retail shopping trends analysis combining Python exploratory notebook, analytical SQL queries, and an interactive Power BI dashboard.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Jupyter</span></div>
+      <a class="link" href="https://github.com/Rakshay94/Customer-Behavior-Data-Analyst-Portfolio-Project" target="_blank" rel="noopener">View Repository &rarr;</a>
+    </article>
+
+    <article class="card" data-cat="sql">
+      <div class="card-top">
+        <h3>Spotify Data Analysis &amp; Power BI</h3>
+        <span class="badge">Dashboard</span>
+      </div>
+      <p>Multi-notebook exploratory and SQLite-backed analysis of Spotify tracks with a multi-page interactive Power BI dashboard (cover + 4 pages).</p>
+      <div class="tags"><span class="tag">SQLite</span><span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">Pandas</span></div>
+      <a class="link" href="https://github.com/Rakshay94/Real_Time_Analysts-CW_P2--main_" target="_blank" rel="noopener">View Repository &rarr;</a>
+    </article>
+
+    <article class="card" data-cat="genai ops">
+      <div class="card-top">
+        <h3>heavy-fleet-iot-stream-rag</h3>
+        <span class="badge">Live RAG</span>
+      </div>
+      <p>Python + Rust (Pathway) streaming IoT telemetry and live RAG monitor that detects heavy-fleet breakdowns and retrieves OEM spare-part fixes in real time.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Pathway</span><span class="tag">Live RAG</span><span class="tag">IoT</span></div>
+      <a class="link" href="https://github.com/Rakshay94/heavy-fleet-iot-stream-rag" target="_blank" rel="noopener">View Repository &rarr;</a>
+    </article>
+
+    <article class="card" data-cat="genai">
+      <div class="card-top">
+        <h3>fintech-agent-evals &amp; guardrailops</h3>
+        <span class="badge">Agentic AI</span>
+      </div>
+      <p>AI agent evaluation harness, MCP gate, and enterprise agentic RAG release gate with PII scrubbing and prompt-injection guardrails.</p>
+      <div class="tags"><span class="tag">FastAPI</span><span class="tag">TypeScript/Zod</span><span class="tag">LLM Evals</span><span class="tag">Guardrails</span></div>
+      <a class="link" href="https://github.com/Rakshay94/fintech-agent-evals" target="_blank" rel="noopener">View Repository &rarr;</a>
+    </article>
+
+    <article class="card" data-cat="sql ops">
+      <div class="card-top">
+        <h3>audit-proof-sql-warehouse</h3>
+        <span class="badge">ETL + DW</span>
+      </div>
+      <p>End-to-end DuckDB + PostgreSQL analytics warehouse from raw EDA to CFO-grade customer and product reports with automated join-parity checks and EXPLAIN ANALYZE logs.</p>
+      <div class="tags"><span class="tag">DuckDB</span><span class="tag">PostgreSQL</span><span class="tag">ETL</span><span class="tag">Data Quality</span></div>
+      <a class="link" href="https://github.com/Rakshay94/audit-proof-sql-warehouse" target="_blank" rel="noopener">View Repository &rarr;</a>
+    </article>
+  </div>
+</section>
+
+<section id="experience" class="container">
+  <div class="sec-tag">// Career Timeline</div>
+  <h2>Experience &amp; Internship</h2>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-head">
+        <h3>Data Management Analyst &mdash; CREW (P) Ltd</h3>
+        <span class="t-date">Jul 2025 &ndash; Aug 2026</span>
+      </div>
+      <div class="t-sub">Full-Time, On-site &middot; Sonbhadra, Uttar Pradesh</div>
+      <ul>
+        <li>Analysed daily production breakdown losses and operational downtime KPIs across heavy equipment fleets.</li>
+        <li>Managed equipment and spare-part inventory tracking in SAP, ensuring stock visibility and consumption reconciliation.</li>
+        <li>Drafted compliance SOPs, supported vendor tenders/purchasing, and coordinated reporting across field teams, managers, and directors.</li>
+      </ul>
+    </div>
+    <div class="t-item">
+      <div class="t-head">
+        <h3>Branch Manager &mdash; Safexpress Logistics</h3>
+        <span class="t-date">Apr 2023 &ndash; Aug 2023</span>
+      </div>
+      <div class="t-sub">Full-Time &middot; Anpara, Uttar Pradesh</div>
+      <ul>
+        <li>Analysed operational and route performance data across 15+ delivery routes, reducing logistics costs by 12%.</li>
+        <li>Built recurring KPI dashboards for resource allocation, SLA compliance, and manpower coordination.</li>
+      </ul>
+    </div>
+    <div class="t-item">
+      <div class="t-head">
+        <h3>Data Analytics Intern &mdash; Elevate Labs</h3>
+        <span class="t-date">Jul 2025 &ndash; Aug 2025 (Completed Sep 2025)</span>
+      </div>
+      <div class="t-sub">Part-Time / Project-Based Internship &middot; Remote</div>
+      <ul>
+        <li>Built Python (Pandas, NumPy, Matplotlib, Seaborn) EDA/validation pipelines, SQLite queries, and retail, sales, financial &amp; HR attrition dashboards on GitHub.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="container">
+  <div class="sec-tag">// Technical Arsenal</div>
+  <h2>Skills Matrix</h2>
+  <div class="grid">
+    <div class="skill-group">
+      <h3>Analytics, BI &amp; Databases</h3>
+      <div class="skill-chips">
+        <span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span>
+        <span class="chip">SQL Server</span><span class="chip">DuckDB</span><span class="chip">SQLite</span>
+        <span class="chip">Power BI (DAX)</span><span class="chip">Tableau</span><span class="chip">Advanced Excel</span>
+        <span class="chip">EDA</span><span class="chip">KPI Dashboards</span><span class="chip">MIS Reporting</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>GenAI, Agentic AI &amp; ML</h3>
+      <div class="skill-chips">
+        <span class="chip">Generative AI</span><span class="chip">Agentic AI</span><span class="chip">RAG</span>
+        <span class="chip">LLMs</span><span class="chip">LangChain</span><span class="chip">Groq Llama 3</span>
+        <span class="chip">Prompt Engineering</span><span class="chip">AI Evals</span><span class="chip">Guardrails</span>
+        <span class="chip">Scikit-learn</span><span class="chip">Anomaly Detection</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Data Engineering, Apps &amp; Domain</h3>
+      <div class="skill-chips">
+        <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span>
+        <span class="chip">Polars</span><span class="chip">ETL Pipelines</span><span class="chip">Data Modeling</span>
+        <span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">TypeScript/Zod</span>
+        <span class="chip">SAP Inventory</span><span class="chip">Supply Chain KPIs</span><span class="chip">AWS (Forage Sim)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs" class="container">
+  <div class="sec-tag">// Verified Credentials</div>
+  <h2>Certifications &amp; Simulations</h2>
+  <div class="grid">
+    <div class="cert-item"><h3>Data Analytics Certification</h3><p>Physics Wallah (PW Skills) &middot; Oct 2024 &ndash; May 2025</p></div>
+    <div class="cert-item"><h3>Career Essentials in Data Analysis</h3><p>Microsoft &amp; LinkedIn &middot; Jul 2025</p></div>
+    <div class="cert-item"><h3>Data Analytics &amp; Technology Simulations</h3><p>Deloitte Australia (Forage) &middot; Jun 2025</p></div>
+    <div class="cert-item"><h3>Data Analytics Job Simulation</h3><p>Quantium (Forage) &middot; Jun 2025</p></div>
+    <div class="cert-item"><h3>Solutions Architecture Job Simulation</h3><p>AWS (Forage) &middot; Jun 2025</p></div>
+    <div class="cert-item"><h3>Consultant &amp; Software Eng. Simulations</h3><p>Accenture Nordics (Forage) &middot; 2025</p></div>
+  </div>
+</section>
+
+<section id="education" class="container">
+  <div class="sec-tag">// Academic Background</div>
+  <h2>Education</h2>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-head"><h3>MBA (HR &amp; Finance)</h3><span class="t-date">Pursuing</span></div>
+      <div class="t-sub">Result Pending &middot; Management &amp; Finance Foundation</div>
+    </div>
+    <div class="t-item">
+      <div class="t-head"><h3>BCA &mdash; Computer Software Engineering</h3><span class="t-date">2020 &ndash; 2023</span></div>
+      <div class="t-sub">Maharaja Agrasen Himalayan Garhwal University &middot; 7.58 CGPA (70.17% Final Yr / 67.89% Agg.)</div>
+    </div>
+    <div class="t-item">
+      <div class="t-head"><h3>Diploma / HND in Computer Science &amp; Engineering</h3><span class="t-date">2018 &ndash; 2020</span></div>
+      <div class="t-sub">Kalinga University, Raipur &middot; 7.16 CGPA (65.50%, First Division)</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="container">
+  <h2 style="margin-bottom:8px;">Let's build something measurable.</h2>
+  <p style="margin-bottom:18px;">Open to Data Analyst, Business Analyst, BI Analyst &amp; GenAI Analytics roles &middot; Remote &amp; India.</p>
+  <p>
+    <a href="mailto:rakshaysingh5@gmail.com">rakshaysingh5@gmail.com</a> &nbsp;&middot;&nbsp;
+    <a href="https://github.com/Rakshay94" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;
+    <a href="https://www.linkedin.com/in/rakshay-singh-a25aa5121" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+</footer>
+
+<script>
+  const phrases = [
+    "Data Analyst & GenAI Specialist",
+    "SQL · Python · Power BI (DAX) · ETL Pipelines",
+    "RAG · Agentic AI · LangChain · Prompt Engineering",
+    "Data Modeling · SAP & Supply Chain Analytics"
+  ];
+  let pi = 0, ci = 0, del = false;
+  const el = document.getElementById("typewriter");
+  function tick() {
+    const word = phrases[pi];
+    el.textContent = "> " + word.slice(0, ci) + (Date.now() % 900 < 450 ? "_" : "");
+    if (!del && ci < word.length) { ci++; setTimeout(tick, 45); }
+    else if (!del) { del = true; setTimeout(tick, 1400); }
+    else if (ci > 0) { ci--; setTimeout(tick, 22); }
+    else { del = false; pi = (pi + 1) % phrases.length; setTimeout(tick, 250); }
+  }
+  tick();
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const f = btn.dataset.filter;
+      document.querySelectorAll("#project-grid .card").forEach(c => {
+        c.style.display = (f === "all" || c.dataset.cat.includes(f)) ? "flex" : "none";
+      });
+    });
+  });
+</script>
+</body>
+</html>
